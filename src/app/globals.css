@@ -1,0 +1,427 @@
+@import "tailwindcss";
+
+:root {
+  /* SellerRank Brand Colors - Amazon Marketplace Aesthetic */
+  --primary: #FF9900;
+  --primary-orange: #FF9900;
+  --primary-red: #D42027;
+  --secondary: #232F3E;
+  --accent: #FBBF24;
+  --success: #0F6B3A;
+  --background: #0a0a0a;
+  --background-warm: #1a1612;
+  --background-card: #111111;
+  --text: #FFFFFF;
+  --text-cream: #F5F0E6;
+
+  /* Extended palette */
+  --primary-dark: #CC7A00;
+  --primary-light: #FFB84D;
+  --secondary-dark: #1A242F;
+  --secondary-light: #3B4859;
+  --accent-dark: #F59E0B;
+  --accent-light: #FCD34D;
+
+  /* Amazon UI Colors */
+  --amazon-orange: #FF9900;
+  --amazon-yellow: #FFD814;
+  --amazon-dark: #232F3E;
+  --amazon-darker: #131A22;
+  --shipping-red: #D42027;
+  --buybox-green: #0F6B3A;
+  --forest-green: #0F6B3A;
+
+  /* Neutrals */
+  --slate-950: #020617;
+  --slate-900: #0F172A;
+  --slate-800: #1E293B;
+  --slate-700: #334155;
+  --slate-600: #475569;
+  --slate-500: #64748B;
+  --slate-400: #94A3B8;
+  --slate-300: #CBD5E1;
+  --slate-200: #E2E8F0;
+  --slate-100: #F1F5F9;
+  --slate-50: #F8FAFC;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--text);
+  --color-primary: var(--primary);
+  --color-secondary: var(--secondary);
+  --color-accent: var(--accent);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+}
+
+/* Base styles */
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--background);
+  color: var(--text-cream);
+  font-family: var(--font-sans), system-ui, sans-serif;
+  overflow-x: hidden;
+}
+
+/* Lenis smooth scroll */
+html.lenis, html.lenis body {
+  height: auto;
+}
+
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+
+.lenis.lenis-smooth [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+
+.lenis.lenis-stopped {
+  overflow: hidden;
+}
+
+.lenis.lenis-smooth iframe {
+  pointer-events: none;
+}
+
+/* Premium animations */
+@keyframes gradient-shift {
+  0%, 100% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-20px); }
+}
+
+@keyframes float-slow {
+  0%, 100% { transform: translateY(0px) rotate(0deg); }
+  50% { transform: translateY(-30px) rotate(5deg); }
+}
+
+@keyframes pulse-glow {
+  0%, 100% {
+    box-shadow: 0 0 20px rgba(255, 153, 0, 0.3),
+                0 0 40px rgba(255, 153, 0, 0.2),
+                0 0 60px rgba(255, 153, 0, 0.1);
+  }
+  50% {
+    box-shadow: 0 0 30px rgba(255, 153, 0, 0.5),
+                0 0 60px rgba(255, 153, 0, 0.3),
+                0 0 90px rgba(255, 153, 0, 0.2);
+  }
+}
+
+@keyframes shimmer {
+  0% { transform: translateX(-100%); }
+  100% { transform: translateX(100%); }
+}
+
+@keyframes spin-slow {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+@keyframes border-rotate {
+  0% { --angle: 0deg; }
+  100% { --angle: 360deg; }
+}
+
+/* Utility classes */
+.animate-gradient {
+  background-size: 200% 200%;
+  animation: gradient-shift 8s ease infinite;
+}
+
+.animate-float {
+  animation: float 6s ease-in-out infinite;
+}
+
+.animate-float-slow {
+  animation: float-slow 8s ease-in-out infinite;
+}
+
+.animate-pulse-glow {
+  animation: pulse-glow 3s ease-in-out infinite;
+}
+
+.animate-shimmer {
+  animation: shimmer 2s ease-in-out infinite;
+}
+
+.animate-spin-slow {
+  animation: spin-slow 20s linear infinite;
+}
+
+/* Glassmorphism with orange tint */
+.glass {
+  background: rgba(26, 22, 18, 0.8);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 153, 0, 0.1);
+}
+
+.glass-dark {
+  background: rgba(10, 10, 10, 0.9);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(255, 153, 0, 0.05);
+}
+
+.glass-orange {
+  background: rgba(26, 22, 18, 0.95);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(255, 153, 0, 0.15);
+  box-shadow: inset 0 0 30px rgba(255, 153, 0, 0.03);
+}
+
+/* 3D card effects */
+.card-3d {
+  transform-style: preserve-3d;
+  transition: transform 0.6s cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+.card-3d:hover {
+  transform: perspective(1000px) rotateX(2deg) rotateY(-2deg) translateZ(20px);
+}
+
+/* Shine effect */
+.shine-effect {
+  position: relative;
+  overflow: hidden;
+}
+
+.shine-effect::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255, 153, 0, 0.1),
+    transparent
+  );
+  transition: left 0.5s ease;
+}
+
+.shine-effect:hover::before {
+  left: 100%;
+}
+
+/* Gradient text */
+.gradient-text {
+  background: linear-gradient(135deg, var(--amazon-orange) 0%, var(--accent) 50%, var(--amazon-orange) 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.gradient-text-animated {
+  background: linear-gradient(135deg, var(--amazon-orange), var(--accent), var(--amazon-orange), var(--accent));
+  background-size: 300% 300%;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  animation: gradient-shift 6s ease infinite;
+}
+
+/* Amazon-style Add to Cart Button */
+.btn-amazon {
+  background: linear-gradient(180deg, #FFD814 0%, #FF9900 100%);
+  border: 1px solid #FFA500;
+  border-radius: 8px;
+  color: #0F1111;
+  font-weight: 600;
+  box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+  transition: all 0.2s ease;
+}
+
+.btn-amazon:hover {
+  background: linear-gradient(180deg, #FFE566 0%, #FFAA33 100%);
+  box-shadow: 0 4px 10px rgba(255,153,0,0.3);
+}
+
+/* Barcode/Scanner line pattern */
+.scanner-lines {
+  background-image:
+    repeating-linear-gradient(
+      0deg,
+      transparent,
+      transparent 40px,
+      rgba(255, 153, 0, 0.03) 40px,
+      rgba(255, 153, 0, 0.03) 41px
+    ),
+    repeating-linear-gradient(
+      90deg,
+      transparent,
+      transparent 8px,
+      rgba(255, 153, 0, 0.02) 8px,
+      rgba(255, 153, 0, 0.02) 10px,
+      transparent 10px,
+      transparent 20px,
+      rgba(255, 153, 0, 0.015) 20px,
+      rgba(255, 153, 0, 0.015) 21px
+    );
+}
+
+/* Dashboard glass effect */
+.dashboard-glass {
+  background: rgba(26, 22, 18, 0.95);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(255, 153, 0, 0.1);
+}
+
+/* Buy Box badge */
+.buybox-badge {
+  background: var(--forest-green);
+  color: white;
+  font-size: 9px;
+  font-weight: 700;
+  padding: 2px 6px;
+  border-radius: 3px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+/* Inventory meter */
+.inventory-bar {
+  background: linear-gradient(90deg, var(--amazon-orange), var(--shipping-red));
+  position: relative;
+  overflow: hidden;
+}
+
+.inventory-bar::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+  animation: shimmer 2s ease-in-out infinite;
+}
+
+/* Noise texture overlay */
+.noise-overlay::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+  opacity: 0.03;
+  pointer-events: none;
+  z-index: 1;
+}
+
+/* Grid pattern */
+.grid-pattern {
+  background-image:
+    linear-gradient(to right, rgba(255, 153, 0, 0.03) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 153, 0, 0.03) 1px, transparent 1px);
+  background-size: 60px 60px;
+}
+
+/* Dot pattern */
+.dot-pattern {
+  background-image: radial-gradient(circle, rgba(255, 153, 0, 0.15) 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+
+/* Glow effects */
+.glow-orange {
+  box-shadow: 0 0 40px rgba(255, 153, 0, 0.3);
+}
+
+.glow-green {
+  box-shadow: 0 0 40px rgba(15, 107, 58, 0.3);
+}
+
+.glow-yellow {
+  box-shadow: 0 0 40px rgba(251, 191, 36, 0.3);
+}
+
+/* Button hover states */
+.btn-primary {
+  position: relative;
+  background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+  transition: all 0.3s ease;
+}
+
+.btn-primary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 40px rgba(255, 153, 0, 0.4);
+}
+
+.btn-primary:active {
+  transform: translateY(0);
+}
+
+/* Scrollbar styling */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--background);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--background-warm);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 153, 0, 0.3);
+}
+
+/* Selection styling */
+::selection {
+  background: rgba(255, 153, 0, 0.3);
+  color: white;
+}
+
+/* Focus styles */
+:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 2px;
+}
+
+/* Amazon data widget styling */
+.data-widget {
+  background: var(--background-warm);
+  border: 1px solid rgba(255, 153, 0, 0.1);
+  border-radius: 12px;
+}
+
+.data-widget:hover {
+  border-color: rgba(255, 153, 0, 0.3);
+}
+
+/* Success indicator styling */
+.success-indicator {
+  color: var(--forest-green);
+}
+
+.success-bg {
+  background: rgba(15, 107, 58, 0.2);
+}
+
+/* Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
